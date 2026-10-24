@@ -9,7 +9,7 @@
   services.openssh.enable = true;
 
   # ----- wireguard startup networking -----
-  networking.wg-quick.interfaces.wg0.configFile = "/etc/wireguard/wg0.conf";
+  # networking.wg-quick.interfaces.wg0.configFile = "/etc/wireguard/wg0.conf";
   # ----------------------------------------
 
   # Open ports in the firewall.

@@ -90,7 +90,7 @@
       dbeaver-bin
       direnv
       envsubst
-      gearlever
+      # gearlever
       gnumake
       input-remapper
       jq
