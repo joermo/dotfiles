@@ -11,6 +11,7 @@
       ./packages_misc.nix
       ./packages_gaming.nix
       ./packages_vim.nix
+      ./flakes/helium.nix
       # ./podman.nix
       ./docker.nix
       ./system_libs.nix
