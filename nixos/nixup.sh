@@ -8,10 +8,12 @@ HOST="${HOST:-$(hostname)}"
 case "${1:-switch}" in
   update)
     # Update flake inputs
+    "$FLAKE/packages/wizardchat/update.sh"
     nix flake update --flake "$FLAKE"
     ;;
   upgrade)
     # Update flake inputs and activate the new system
+    "$FLAKE/packages/wizardchat/update.sh"
     nix flake update --flake "$FLAKE"
     sudo nixos-rebuild switch --flake "$FLAKE#$HOST"
     ;;

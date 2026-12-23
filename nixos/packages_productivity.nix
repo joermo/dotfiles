@@ -66,6 +66,7 @@
       vim
       vscodium
       wget
+      (pkgs.callPackage ./packages/wizardchat/package.nix { })
       wireguard-tools
       wireguard-ui
       wireshark
