@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  programs.gamemode.enable = true;
+
   programs.steam = {
     enable = true;
     # remotePlay.openFirewall = true;
@@ -10,6 +12,7 @@
 
   environment.systemPackages = with pkgs; [
       # ----- Gaming -----
+      mangohud
       steam-rom-manager
       cemu
       rpcs3

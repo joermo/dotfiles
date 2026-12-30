@@ -76,14 +76,14 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "wizardchat";
-  version = "26.12.10";
+  version = "26.12.12";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "https://gitlab.com/api/v4/projects/88253244/packages/generic/wizardchat-desktop/v${finalAttrs.version}/wizardchat-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-otHubO2YHOoTB7Gd2yBnQqhITNb99sslkJBynRZVhgY=";
+    hash = "sha256-Iqg03PkKb7Pp4kHLLuWVDzzUUe74/x9onm6LIIvQPJY=";
   };
 
   nativeBuildInputs = [
@@ -107,9 +107,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/bin $out/lib $out/share
-    install -Dm755 usr/bin/wizardchat-desktop $out/bin/wizardchat-desktop
-    cp -a usr/lib/wizardchat $out/lib/
-    cp -a usr/share/applications usr/share/icons usr/share/metainfo $out/share/
+    install -Dm755 bin/wizardchat-desktop $out/bin/wizardchat-desktop
+    cp -a lib/wizardchat $out/lib/
+    cp -a share/applications share/icons share/metainfo $out/share/
 
     runHook postInstall
   '';

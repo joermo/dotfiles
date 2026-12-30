@@ -80,7 +80,7 @@
 
 
       # ----- Utilities -----
-      affine
+      # affine
       awscli2
       bitwarden-cli
       bitwarden-desktop
@@ -109,7 +109,8 @@
       opentabletdriver
       opentofu
       ppsspp-sdl-wayland
-      proton-vpn
+      # setup.py name is proton-vpn-gtk-app; pname must match for pythonMetadataCheckPhase
+      (proton-vpn.overridePythonAttrs (_: { pname = "proton-vpn-gtk-app"; }))
       talosctl
       tldx
       waydroid
