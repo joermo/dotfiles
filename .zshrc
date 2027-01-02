@@ -7,7 +7,7 @@ strip_colors() {
   echo "$output"
 }
 
-bin_exists() {
+bin_on_path() {
   command -v "$1" 1>/dev/null 2>/dev/null
 }
 
@@ -73,7 +73,7 @@ export PATH="$PATH:/usr/local/go/bin"
 
 # Load completions
 autoload -Uz compinit && compinit
-bin_exists flux && {
+bin_on_path flux && {
   source <(flux completion zsh)
 }
 
@@ -114,8 +114,8 @@ alias v="$(command -v vim)"
 alias ls='ls --color'
 alias c='clear'
 alias prp='poetry run python'
-bin_exists open || { # Conditionally alias xdg-open
-  bin_exists xdg-open && alias open=xdg-open
+bin_on_path open || { # Conditionally alias xdg-open
+  bin_on_path xdg-open && alias open=xdg-open
 }
 # alias zj='zellij'
 
@@ -178,11 +178,23 @@ eval "$(direnv hook zsh)"
 
 # Python specifics:
 export PYTHONDONTWRITEBYTECODE=1
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-# eval "$(pyenv virtualenv-init -)"
+
+# Initialize pyenv if installed
+bin_on_path pyenv && {
+  export PYENV_ROOT="$HOME/.pyenv"
+  [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+  eval "$(pyenv init -)"
+  # eval "$(pyenv virtualenv-init -)"
+}
+
 export PATH="$HOME/.local/bin:$PATH" # Poetry path
+
+# Initialize mise if installed
+#   mise install python@3.14
+#   mise use -g python@3.14
+bin_on_path mise && {
+  eval "$(mise activate zsh)"
+}
 
 
 lazy_load_node_npm() {
